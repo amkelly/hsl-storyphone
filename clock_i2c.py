@@ -1,4 +1,3 @@
-
 import time
 import seven_segment_display
 import seven_segment_i2c
@@ -45,7 +44,7 @@ def main():
             prev_time = val
             time.sleep(1)
     except IOError as ex:
-        print ex
+        print(ex)
 
         
 if  __name__ =='__main__':

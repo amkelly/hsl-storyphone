@@ -11,7 +11,7 @@ GPIO.setup(buttonRpin, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 try:
 	while 1:
 		if GPIO.input(buttonGpin):
-            print("None")
+			print("None")
 		else:
 			print("G pressed")
 		if GPIO.input(buttonRpin):
@@ -20,4 +20,3 @@ try:
 			print("R pressed")
 except KeyboardInterrupt:
 	GPIO.cleanup()
-

@@ -25,7 +25,7 @@ class SevenSegmentI2c():
                 retry_count = retry_count - 1
                 #add a delay in case the bus was busy
                 time.sleep(0.1)
-                print 'caught exception writing', hex(value), 'remaining:', retry_count
+                print('caught exception writing', hex(value), 'remaining:', retry_count)
                 #raise
                 if retry_count <= 0:
                     #rethrow the exception if we're done retrying

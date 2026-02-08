@@ -1,5 +1,3 @@
-
-
 class DisplaySegment:
     '''
     Defines the individual display segments of the LED
@@ -78,7 +76,7 @@ class SevenSegmentDisplay(object):
         of total brightness
         '''
         if (percent < 0) or (percent > 100):
-            print 'invalid percentage for brightness, setting to medium level'
+            print('invalid percentage for brightness, setting to medium level')
             percent = 50
         
         #brightness level can be set from 0 to 255
@@ -98,7 +96,7 @@ class SevenSegmentDisplay(object):
             self.__write_byte(0x79)
             self.__write_byte(position)
         else:
-            print 'invalid position', position
+            print('invalid position', position)
 
 
     def set_nondigits(self, dots=[]):
@@ -153,7 +151,7 @@ class SevenSegmentDisplay(object):
             self.__write_byte(self.segment_addresses[position])
             self.__write_byte(val)
         else:
-            print 'invalid position', position
+            print('invalid position', position)
 
     def write_int(self, val, fill_char=' '):
         '''
@@ -168,10 +166,10 @@ class SevenSegmentDisplay(object):
         strfillchar = str(fill_char)
         if len(strval) > 4:
             #value has too many digits to be displayed
-            print 'value is too large to fit on display'
+            print('value is too large to fit on display')
             return
         if len(strfillchar)> 1:
-            print 'must use a single character for filling'
+            print('must use a single character for filling')
             return
 
         digits_to_fill = 4 - len(strval)
@@ -183,43 +181,43 @@ class SevenSegmentDisplay(object):
             self.write_digit_to_position(i, ord(write_str[i]))
 
 def main():
-    print 'press enter to execute each command'
+    print('press enter to execute each command')
     try:
         #raspberry pi rev. B version 1.0 uses bus 0
         display = SparkfunSevenSegment(0)
-        raw_input('clear display')
+        input('clear display')
         display.clear_display()
         
-        raw_input('set some zeros')
+        input('set some zeros')
         for i in range(4):
             display.write_digit(0)
 
-        raw_input('set nondigits')
+        input('set nondigits')
         nondigits = [DotEnum.DECIMAL_1, DotEnum.COLON]
         display.set_nondigits(nondigits)
 
-        raw_input('clear nondigits')
+        input('clear nondigits')
         display.set_nondigits()
 
         
-        raw_input('set min brightness')
+        input('set min brightness')
         display.set_brightness_level(0)
-        raw_input('set med brightness')
+        input('set med brightness')
         display.set_brightness_level(50)
-        raw_input('set max brightness')
+        input('set max brightness')
         display.set_brightness_level(100)
 
-        raw_input('writing 6 to position 2')
+        input('writing 6 to position 2')
         display.write_digit_to_position(2, 6)
 
-        raw_input('segment control')
+        input('segment control')
         segments = [DisplaySegment.RIGHT_TOP, DisplaySegment.RIGHT_BOTTOM, 
         DisplaySegment.LEFT_TOP, DisplaySegment.LEFT_BOTTOM]
         display.write_segments(1, segments)
 
     except IOError as ex:
-        print 'got an i/o error'
-        print ex
+        print('got an i/o error')
+        print(ex)
 
 if  __name__ =='__main__':
     main()
